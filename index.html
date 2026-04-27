@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajaib Pro – Homepage Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --beta-025:#F6F9FE;--beta-050:#ECF3FE;--beta-100:#D8E7FE;--beta-200:#B1CEFD;
+    --beta-500:#3A83F9;--beta-600:#126AF8;--beta-700:#0758DB;
+    --green-050:#CFF1D7;--green-500:#00A32C;--green-600:#008724;
+    --red-050:#FBD6D6;--red-500:#D90429;--red-600:#B90323;
+    --yellow-050:#FFF3C4;--yellow-500:#FFB000;--yellow-600:#DB9300;
+    --purple-050:#DECBFB;--purple-500:#5C10D1;
+    --cyan-050:#C4F8F8;--cyan-500:#00C4C4;
+    --n-025:#F6F7F8;--n-050:#EEF0F2;--n-100:#E1E4E8;--n-200:#C5C9D0;
+    --n-400:#808080;--n-500:#666666;--n-600:#4D4D4D;--n-700:#333333;
+    --n-800:#1F1F1F;--n-900:#0D0D0D;--n-950:#06090D;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{font-family:'Gabarito',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;color:var(--n-900);}
+  body{background:#EEF1F5;padding:40px 24px 80px;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  .top{display:flex;flex-direction:column;align-items:center;margin-bottom:36px;}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--beta-050);color:var(--beta-700);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:12px;}
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--beta-500);}
+  h1{font-size:32px;font-weight:700;color:var(--n-950);text-align:center;letter-spacing:-0.5px;}
+  .subtitle{font-size:15px;color:var(--n-500);margin-top:6px;text-align:center;max-width:620px;}
+  .grid{display:grid;grid-template-columns:420px 380px;gap:48px;justify-content:center;align-items:flex-start;}
+  @media(max-width:900px){.grid{grid-template-columns:1fr;justify-items:center;}}
+  .brief{background:white;border-radius:24px;padding:28px;border:1px solid var(--n-100);box-shadow:0 4px 24px rgba(0,0,0,0.04);}
+  .brief h2{font-size:20px;font-weight:700;margin-bottom:6px;color:var(--n-950);}
+  .brief .lead{font-size:13px;color:var(--n-500);margin-bottom:20px;}
+  .brief-block{margin-bottom:18px;}
+  .brief-block:last-child{margin-bottom:0;}
+  .brief-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:10px;}
+  .l-prob{background:var(--red-050);color:var(--red-600);}
+  .l-sol{background:var(--green-050);color:var(--green-600);}
+  .l-prin{background:var(--beta-050);color:var(--beta-700);}
+  .brief li{font-size:13px;line-height:1.55;color:var(--n-700);margin-left:18px;margin-bottom:6px;}
+  .brief li b{color:var(--n-950);}
+  .principle-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+  .principle{background:var(--beta-025);border:1px solid var(--beta-100);padding:10px;border-radius:12px;}
+  .principle .pt{font-size:11px;font-weight:700;color:var(--beta-700);margin-bottom:2px;}
+  .principle .pd{font-size:11px;color:var(--n-600);line-height:1.4;}
+  .phone{width:380px;background:#000;border-radius:48px;padding:10px;box-shadow:0 30px 80px rgba(13,13,13,0.18),0 6px 20px rgba(13,13,13,0.08);}
+  .screen{background:white;border-radius:40px;overflow:hidden;position:relative;height:800px;}
+  .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#000;border-radius:0 0 16px 16px;z-index:50;}
+  .scroll{height:100%;overflow-y:auto;padding-bottom:130px;}
+  .scroll::-webkit-scrollbar{width:0;}
+  .statusbar{padding:14px 24px 4px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:var(--n-950);}
+  .sb-icons{display:flex;gap:6px;align-items:center;}
+  .header{padding:6px 14px 8px;display:flex;align-items:center;gap:6px;}
+  .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--beta-500),var(--purple-500));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:12px;flex-shrink:0;}
+  .searchbar{flex:1;background:var(--n-050);border-radius:999px;padding:6px 11px;display:flex;align-items:center;gap:6px;height:32px;min-width:0;}
+  .searchbar .logo{font-weight:700;color:var(--beta-700);font-size:14px;letter-spacing:-0.3px;display:flex;align-items:center;gap:4px;flex-shrink:0;}
+  .searchbar .logo svg{width:14px;height:14px;}
+  .searchbar .divider{width:1px;height:14px;background:var(--n-200);flex-shrink:0;}
+  .icon-btn{width:32px;height:32px;border-radius:50%;background:var(--n-050);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;border:none;cursor:pointer;}
+  .icon-btn .dot-red{position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--red-500);border:1.5px solid white;}
+  .search-rotate{flex:1;display:flex;align-items:center;gap:4px;font-size:12px;color:var(--n-500);overflow:hidden;min-width:0;}
+  .search-rotate .static{flex-shrink:0;}
+  .search-stage{height:16px;overflow:hidden;position:relative;flex:1;min-width:0;}
+  .search-stack{animation:search-rotate 14s infinite;}
+  .search-stack span{display:block;height:16px;line-height:16px;font-weight:600;color:var(--n-700);}
+  .search-stack span small{color:var(--n-400);font-weight:500;font-size:10px;margin-left:4px;}
+  @keyframes search-rotate{
+    0%,14%{transform:translateY(0);}
+    18%,32%{transform:translateY(-16px);}
+    36%,50%{transform:translateY(-32px);}
+    54%,68%{transform:translateY(-48px);}
+    72%,86%{transform:translateY(-64px);}
+    90%,100%{transform:translateY(-80px);}
+  }
+  .hadiah-btn{
+    background:linear-gradient(135deg,#FFD045 0%,#FFB000 50%,#FF8C42 100%);
+    color:white;border:none;padding:7px 14px;border-radius:999px;
+    font-family:inherit;font-weight:700;font-size:12px;
+    display:flex;align-items:center;gap:5px;cursor:pointer;height:32px;
+    position:relative;overflow:hidden;
+    box-shadow:0 4px 14px rgba(255,140,0,0.4),0 1px 0 rgba(255,255,255,0.5) inset;
+    animation:hadiah-pulse 2.4s ease-in-out infinite;
+  }
+  .hadiah-btn::before{
+    content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent);
+    transform:skewX(-20deg);
+    animation:hadiah-shine 2.4s ease-in-out infinite;
+  }
+  @keyframes hadiah-pulse{
+    0%,100%{box-shadow:0 4px 14px rgba(255,140,0,0.4),0 1px 0 rgba(255,255,255,0.5) inset;}
+    50%{box-shadow:0 4px 20px rgba(255,140,0,0.7),0 1px 0 rgba(255,255,255,0.5) inset;}
+  }
+  @keyframes hadiah-shine{0%,55%{left:-100%;}100%{left:200%;}}
+  .saldo{padding:2px 16px 8px;}
+  .saldo-label{font-size:11px;color:var(--n-500);font-weight:500;display:flex;align-items:center;gap:4px;margin-bottom:2px;}
+  .saldo-amount{display:flex;justify-content:space-between;align-items:center;}
+  .saldo-amount .num{font-size:24px;font-weight:700;color:var(--n-950);letter-spacing:-0.6px;line-height:1.1;}
+  .saldo-change{font-size:11px;font-weight:600;color:var(--green-600);margin-top:2px;display:flex;align-items:center;gap:3px;}
+  .bp-carousel{margin:0 16px 10px;background:linear-gradient(135deg,var(--beta-025) 0%,#FFFFFF 100%);border:1px solid var(--n-100);border-radius:12px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;height:46px;}
+  .bp-stage{position:relative;flex:1;height:32px;overflow:hidden;}
+  .bp-slide{position:absolute;inset:0;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(12px);animation:bp-rotate 12s ease-in-out infinite;}
+  .bp-slide:nth-child(1){animation-delay:0s;}
+  .bp-slide:nth-child(2){animation-delay:4s;}
+  .bp-slide:nth-child(3){animation-delay:8s;}
+  @keyframes bp-rotate{
+    0%,2%{opacity:0;transform:translateY(12px);}
+    8%,30%{opacity:1;transform:translateY(0);}
+    33%,100%{opacity:0;transform:translateY(-12px);}
+  }
+  .bp-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .bp-icon.stock{background:var(--red-050);color:var(--red-500);}
+  .bp-icon.crypto{background:var(--yellow-050);color:var(--yellow-600);}
+  .bp-icon.us{background:var(--beta-050);color:var(--beta-700);}
+  .bp-text{display:flex;flex-direction:column;line-height:1.15;}
+  .bp-text .lbl{font-size:9px;color:var(--n-500);font-weight:500;}
+  .bp-text .val{font-size:14px;font-weight:700;color:var(--n-950);letter-spacing:-0.3px;}
+  .bp-dots{display:flex;gap:4px;flex-shrink:0;margin-left:6px;}
+  .bp-dots .d{width:4px;height:4px;border-radius:50%;background:var(--n-100);transition:all .4s;animation:bp-dot 12s ease-in-out infinite;}
+  .bp-dots .d:nth-child(1){animation-delay:0s;}
+  .bp-dots .d:nth-child(2){animation-delay:4s;}
+  .bp-dots .d:nth-child(3){animation-delay:8s;}
+  @keyframes bp-dot{
+    0%,2%,33%,100%{background:var(--n-100);width:4px;}
+    8%,30%{background:var(--beta-600);width:12px;}
+  }
+  .bp-deposit{
+    background:var(--n-950);color:white;border:none;
+    padding:6px 11px;border-radius:999px;
+    font-family:inherit;font-weight:600;font-size:11px;
+    display:flex;align-items:center;gap:3px;cursor:pointer;height:28px;
+    flex-shrink:0;margin-left:8px;
+  }
+  .quick{padding:2px 16px 8px;}
+  .quick-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;}
+  .qa-item{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;position:relative;padding:4px 2px;}
+  .qa-icon{width:36px;height:36px;border-radius:12px;background:var(--beta-025);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .qa-label{font-size:9.5px;font-weight:500;color:var(--n-700);text-align:center;line-height:1.15;}
+  .qa-tag{position:absolute;top:-4px;right:-2px;background:var(--green-500);color:white;font-size:8px;font-weight:700;padding:2px 4px;border-radius:5px;line-height:1;border:1.5px solid white;z-index:2;animation:tag-pulse 2s ease-in-out infinite;}
+  @keyframes tag-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.15);}}
+  .qa-saham .qa-icon{background:linear-gradient(135deg,#ECF3FE,#D8E7FE);}
+  .saham-line{stroke-dasharray:60;stroke-dashoffset:0;animation:saham-draw 3s ease-in-out infinite;}
+  @keyframes saham-draw{
+    0%{stroke-dashoffset:60;}
+    50%{stroke-dashoffset:0;}
+    100%{stroke-dashoffset:-60;}
+  }
+  .qa-tabungan .qa-icon{background:linear-gradient(135deg,#E6FDFD,#C4F8F8);}
+  .qa-tabungan .coin{animation:coin-drop 2.4s ease-in-out infinite;}
+  @keyframes coin-drop{
+    0%{transform:translateY(-8px);opacity:0;}
+    20%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(0);opacity:1;}
+  }
+  .sec-div{height:4px;background:var(--n-025);margin-bottom:8px;}
+  .wl{padding:0 16px;}
+  .wl-tabs{display:flex;gap:16px;border-bottom:1px solid var(--n-050);margin-bottom:8px;}
+  .wl-tab{font-size:13px;font-weight:600;color:var(--n-400);padding:4px 0;cursor:pointer;position:relative;}
+  .wl-tab.active{color:var(--beta-600);}
+  .wl-tab.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--beta-600);border-radius:2px;}
+  .wl-controls{display:flex;gap:6px;align-items:center;margin-bottom:6px;overflow-x:auto;padding-bottom:2px;}
+  .wl-controls::-webkit-scrollbar{display:none;}
+  .wl-icon{width:28px;height:28px;border-radius:8px;background:white;border:1px solid var(--n-100);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .wl-chip{padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;border:1px solid var(--n-100);background:white;color:var(--n-700);white-space:nowrap;flex-shrink:0;}
+  .wl-chip.active{border:1px solid var(--beta-500);color:var(--beta-700);background:var(--beta-025);}
+  .wl-list-head{display:flex;justify-content:space-between;font-size:10px;color:var(--n-400);font-weight:500;padding:4px 4px;}
+  .asset{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--n-025);}
+  .asset:last-child{border-bottom:none;}
+  .asset-logo{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:11px;}
+  .asset-info{flex:1;min-width:0;}
+  .asset-code{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+  .asset-code .code{font-size:13px;font-weight:700;color:var(--n-950);}
+  .asset-name{font-size:11px;color:var(--n-500);font-weight:400;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;}
+  .tag{font-size:8px;font-weight:700;padding:2px 5px;border-radius:4px;line-height:1;}
+  .tag-idx{background:var(--red-050);color:var(--red-600);}
+  .tag-b{background:var(--yellow-050);color:var(--yellow-600);}
+  .tag-rd{background:var(--green-050);color:var(--green-600);}
+  .tag-perp{background:var(--purple-050);color:var(--purple-500);}
+  .tag-10x{background:var(--yellow-050);color:var(--yellow-600);display:inline-flex;align-items:center;gap:2px;}
+  .tag-syariah{background:var(--green-050);color:var(--green-600);display:inline-flex;align-items:center;gap:3px;}
+  .asset-spark{width:60px;height:24px;flex-shrink:0;}
+  .asset-price{text-align:right;flex-shrink:0;}
+  .asset-price .price{font-size:13px;font-weight:700;color:var(--n-950);}
+  .asset-price .change{font-size:11px;color:var(--red-500);font-weight:600;display:flex;align-items:center;gap:2px;justify-content:flex-end;margin-top:1px;}
+  .asset-rd-return{text-align:right;flex-shrink:0;}
+  .asset-rd-return .ret{font-size:13px;font-weight:700;color:var(--green-600);}
+  .asset-rd-return .lbl{font-size:10px;color:var(--n-400);font-weight:400;margin-top:1px;}
+  .ticker-bar{
+    position:absolute;bottom:80px;left:12px;right:12px;height:36px;
+    background:rgba(13,13,13,0.85);
+    backdrop-filter:blur(20px) saturate(180%);
+    -webkit-backdrop-filter:blur(20px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;overflow:hidden;z-index:15;
+    box-shadow:0 6px 20px rgba(0,0,0,0.18),0 1px 0 rgba(255,255,255,0.1) inset;
+    perspective:600px;cursor:pointer;
+  }
+  .ticker-bar:active{transform:scale(0.99);transition:transform .15s;}
+  .ticker-bar::after{
+    content:'';position:absolute;inset:0;border-radius:14px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.08) 0%,transparent 50%);
+    pointer-events:none;
+  }
+  .ticker-stage{position:relative;height:100%;width:100%;transform-style:preserve-3d;}
+  .ticker-card{
+    position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 14px;
+    opacity:0;transform:rotateX(90deg);backface-visibility:hidden;
+    animation:ticker-flip 18s infinite;
+  }
+  .ticker-card:nth-child(1){animation-delay:0s;}
+  .ticker-card:nth-child(2){animation-delay:3s;}
+  .ticker-card:nth-child(3){animation-delay:6s;}
+  .ticker-card:nth-child(4){animation-delay:9s;}
+  .ticker-card:nth-child(5){animation-delay:12s;}
+  .ticker-card:nth-child(6){animation-delay:15s;}
+  @keyframes ticker-flip{
+    0%{opacity:0;transform:rotateX(90deg);}
+    3%{opacity:1;transform:rotateX(0);}
+    16%{opacity:1;transform:rotateX(0);}
+    19%,100%{opacity:0;transform:rotateX(-90deg);}
+  }
+  .t-name{font-size:11px;font-weight:700;color:white;letter-spacing:0.3px;}
+  .t-val{font-size:13px;font-weight:700;color:white;letter-spacing:-0.2px;}
+  .t-ch{font-size:11px;font-weight:600;}
+  .t-ch.up{color:#4FCB6B;}
+  .t-ch.down{color:#F28A8A;}
+  .t-chevron{margin-left:auto;color:rgba(255,255,255,0.45);display:flex;align-items:center;}
+  .sheet-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.4);opacity:0;pointer-events:none;transition:opacity .3s;z-index:30;}
+  .bottom-sheet{
+    position:absolute;bottom:0;left:0;right:0;
+    background:white;border-radius:24px 24px 0 0;
+    padding:10px 16px 24px;
+    transform:translateY(105%);
+    transition:transform .42s cubic-bezier(0.32,0.72,0.35,1);
+    z-index:40;
+    box-shadow:0 -8px 30px rgba(0,0,0,0.15);
+    max-height:75%;overflow:hidden;
+  }
+  .sheet-active .bottom-sheet{transform:translateY(0);}
+  .sheet-active .sheet-overlay{opacity:1;pointer-events:auto;}
+  .sheet-handle{width:40px;height:4px;background:var(--n-100);border-radius:2px;margin:6px auto 14px;cursor:pointer;}
+  .sheet-tabs{display:flex;gap:18px;border-bottom:1px solid var(--n-050);margin-bottom:14px;}
+  .sheet-tab{font-size:14px;font-weight:600;color:var(--n-400);padding:6px 0;cursor:pointer;position:relative;transition:color .2s;}
+  .sheet-tab.active{color:var(--beta-600);}
+  .sheet-tab.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--beta-600);border-radius:2px;}
+  .sheet-cards{display:none;grid-template-columns:repeat(3,1fr);gap:8px;animation:fade-in .3s ease;}
+  .sheet-cards.active{display:grid;}
+  @keyframes fade-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .price-card{
+    border-radius:16px;padding:14px 12px 0;aspect-ratio:0.78;
+    display:flex;flex-direction:column;position:relative;overflow:hidden;cursor:pointer;
+    transition:transform .15s;
+  }
+  .price-card:active{transform:scale(0.97);}
+  .price-card.up{background:#E8F7EE;}
+  .price-card.down{background:#FDECEC;}
+  .pc-name{font-size:13px;font-weight:700;color:var(--n-950);margin-bottom:4px;}
+  .pc-val{font-size:18px;font-weight:700;color:var(--n-950);letter-spacing:-0.4px;line-height:1.1;}
+  .pc-ch{font-size:10px;font-weight:600;display:flex;align-items:center;gap:3px;margin-top:3px;}
+  .price-card.up .pc-ch{color:var(--green-600);}
+  .price-card.down .pc-ch{color:var(--red-500);}
+  .pc-chart{position:absolute;bottom:0;left:0;right:0;width:100%;height:50%;}
+  .sheet-dots{display:flex;gap:4px;justify-content:center;margin-top:14px;}
+  .sheet-dots .sd{width:6px;height:6px;border-radius:50%;background:var(--n-100);transition:all .3s;}
+  .sheet-dots .sd.active{background:var(--beta-600);width:18px;border-radius:3px;}
+  .sheet-meta{font-size:11px;color:var(--n-500);text-align:center;margin-top:10px;}
+  .bottomnav{
+    position:absolute;bottom:12px;left:12px;right:12px;
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(24px) saturate(180%);
+    -webkit-backdrop-filter:blur(24px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.7);
+    border-radius:28px;padding:8px 6px;
+    display:flex;justify-content:space-around;align-items:center;
+    box-shadow:0 8px 32px rgba(13,13,13,0.12),0 1px 0 rgba(255,255,255,0.8) inset;
+    z-index:20;
+  }
+  .nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 4px;cursor:pointer;position:relative;z-index:1;}
+  .nav-item .nav-label{font-size:9px;font-weight:500;color:var(--n-600);}
+  .nav-item.active{background:rgba(255,255,255,0.7);border-radius:14px;padding:5px 8px;box-shadow:0 2px 8px rgba(58,131,249,0.15);}
+  .nav-item.active .nav-label{color:var(--beta-700);font-weight:700;}
+  .nav-item.active svg{color:var(--beta-700);}
+  .nav-item svg{width:20px;height:20px;color:var(--n-600);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="badge"><span class="dot"></span> Ajaib Pro · Homepage Redesign</span>
+    <h1>Compact pro view, dengan motion yang hidup</h1>
+    <div class="subtitle">Header bersih · Hadiah CTA · BP carousel + Deposit · Ticker glass flip · Bottom sheet detail · Liquid glass nav.</div>
+  </div>
+
+  <div class="grid">
+    <div class="brief">
+      <h2>Design Brief</h2>
+      <p class="lead">Target: trader pro yang trading lintas produk (saham ID, kripto, US, RD, obligasi).</p>
+      <div class="brief-block">
+        <span class="brief-label l-prob">Problem</span>
+        <ul>
+          <li>Watchlist adalah <b>tujuan utama pro user</b> tapi tertimbun di fold ke-2.</li>
+          <li>Total Aset cuma 1 angka — pro butuh tahu <b>buying power per produk</b>.</li>
+          <li>Hadiah icon ramai bersaing dengan notif & bonus di header.</li>
+          <li>Tidak ada sinyal market hidup di first fold.</li>
+        </ul>
+      </div>
+      <div class="brief-block">
+        <span class="brief-label l-sol">Solution</span>
+        <ul>
+          <li><b>Header</b> 3 elemen: avatar · search dengan rotating placeholder · notif.</li>
+          <li><b>Hadiah 100jt</b> jadi CTA utama di kartu saldo (gold gradient + shimmer).</li>
+          <li><b>BP carousel</b> 1 kartu auto-rotate Stock → Crypto → US + Deposit btn statis.</li>
+          <li><b>Quick action</b>: Saham (chart anim) + Tabungan (4% p.a. tag) di posisi 1–2.</li>
+          <li><b>Ticker glass flip</b> di atas navbar — clickable buka bottom sheet detail.</li>
+          <li><b>Bottom sheet</b>: tab Indeks/Saham/Saham AS/Kripto + price card sparkline.</li>
+        </ul>
+      </div>
+      <div class="brief-block">
+        <span class="brief-label l-prin">Prinsip</span>
+        <div class="principle-row">
+          <div class="principle"><div class="pt">Simple</div><div class="pd">Hierarki saldo → BP → aksi → watchlist.</div></div>
+          <div class="principle"><div class="pt">Useful</div><div class="pd">BP per produk = entry trade lebih cepat.</div></div>
+          <div class="principle"><div class="pt">Understandable</div><div class="pd">Motion subtle, terminologi familiar.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="scroll">
+          <div class="statusbar">
+            <span>9:41</span>
+            <div class="sb-icons">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4" y="4" width="3" height="7" rx="1"/><rect x="8" y="2" width="3" height="9" rx="1"/><rect x="12" y="0" width="3" height="11" rx="1"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="18" height="10" rx="2.5" stroke="currentColor" stroke-opacity="0.5"/><rect x="2" y="2" width="15" height="7" rx="1.5" fill="currentColor"/><rect x="19.5" y="3.5" width="1.5" height="4" rx="0.5" fill="currentColor" fill-opacity="0.5"/></svg>
+            </div>
+          </div>
+          <div class="header">
+            <div class="avatar">RK</div>
+            <div class="searchbar">
+              <span class="logo">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 8v8l8 6 8-6V8l-8-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                ajaib
+              </span>
+              <span class="divider"></span>
+              <div class="search-rotate">
+                <span class="static">Cari</span>
+                <div class="search-stage">
+                  <div class="search-stack">
+                    <span>BBCA <small>· Saham IDX</small></span>
+                    <span>BTC <small>· Kripto</small></span>
+                    <span>ANTM <small>· Saham IDX</small></span>
+                    <span>ETH <small>· Kripto</small></span>
+                    <span>FR0026 <small>· Obligasi</small></span>
+                    <span>BBCA <small>· Saham IDX</small></span>
+                  </div>
+                </div>
+              </div>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+            </div>
+            <button class="icon-btn" aria-label="Notifikasi">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="dot-red"></span>
+            </button>
+          </div>
+          <div class="saldo">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="saldo-label">Total Aset
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <div class="saldo-amount"><div class="num">Rp152.847.500</div></div>
+                <div class="saldo-change">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
+                  +Rp2.450.000 (1,63%) hari ini
+                </div>
+              </div>
+              <button class="hadiah-btn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="8" width="18" height="4" rx="1"/>
+                  <path d="M12 8v13M19 12v9H5v-9"/>
+                  <path d="M7.5 8a2.5 2.5 0 0 1 0-5C9 3 12 8 12 8H7.5zM16.5 8a2.5 2.5 0 0 0 0-5C15 3 12 8 12 8h4.5z"/>
+                </svg>
+                Hadiah 100jt
+              </button>
+            </div>
+          </div>
+          <div class="bp-carousel">
+            <div class="bp-stage">
+              <div class="bp-slide">
+                <div class="bp-icon stock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+                <div class="bp-text"><span class="lbl">Buying Power · Stock ID</span><span class="val">Rp 48.230.000</span></div>
+              </div>
+              <div class="bp-slide">
+                <div class="bp-icon crypto"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.4 8.4V6h2v2.4c1.4.2 2.6.8 2.6 2.4 0 1.2-.7 2-2 2.3l-3 .8c-.6.2-1 .5-1 1 0 .8.7 1.1 1.6 1.1 1.2 0 2-.4 2-1.4h2c0 2-1.5 3-3 3.2V20h-2v-2.2c-1.5-.2-2.8-1-2.8-2.7h2c0 .9.7 1.3 1.7 1.3 1 0 1.6-.4 1.6-1 0-.6-.4-.9-1.4-1.1l-2-.5c-1.4-.4-2.2-1.2-2.2-2.6 0-1.6 1.3-2.4 2.9-2.6z"/></svg></div>
+                <div class="bp-text"><span class="lbl">Buying Power · Crypto</span><span class="val">Rp 12.580.000</span></div>
+              </div>
+              <div class="bp-slide">
+                <div class="bp-icon us"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
+                <div class="bp-text"><span class="lbl">Buying Power · US Stock</span><span class="val">$ 1.234,56</span></div>
+              </div>
+            </div>
+            <div class="bp-dots"><div class="d"></div><div class="d"></div><div class="d"></div></div>
+            <button class="bp-deposit">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Deposit
+            </button>
+          </div>
+          <div class="quick">
+            <div class="quick-grid">
+              <div class="qa-item qa-saham">
+                <div class="qa-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0758DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline class="saham-line" points="3,17 8,12 12,15 16,8 21,11"/>
+                    <polyline points="14,7 21,7 21,14" stroke-opacity="0.5"/>
+                  </svg>
+                </div>
+                <div class="qa-label">Saham</div>
+              </div>
+              <div class="qa-item qa-tabungan">
+                <div class="qa-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A5A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10c0-3 3-5 8-5 4 0 7 1 8 3l2-1v5l-2-1c-1 1-2 1.5-3 1.8V18h-3v-2H8v2H5v-3.5C3.5 13.5 3 12 3 10z"/>
+                    <circle class="coin" cx="8" cy="3" r="1.5" fill="#FFB000" stroke="#FFB000"/>
+                    <circle cx="6" cy="10" r="0.8" fill="#00A5A5"/>
+                  </svg>
+                </div>
+                <div class="qa-label">Tabungan</div>
+                <span class="qa-tag">4% p.a.</span>
+              </div>
+              <div class="qa-item">
+                <div class="qa-icon" style="background:#F1FBF4">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A32C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+                </div>
+                <div class="qa-label">Reksa Dana</div>
+              </div>
+              <div class="qa-item">
+                <div class="qa-icon" style="background:#FFF8E5">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFB000"><circle cx="12" cy="12" r="10" fill="none" stroke="#FFB000" stroke-width="2"/><path d="M11.4 8.4V6h2v2.4c1.4.2 2.6.8 2.6 2.4 0 1.2-.7 2-2 2.3l-3 .8c-.6.2-1 .5-1 1 0 .8.7 1.1 1.6 1.1 1.2 0 2-.4 2-1.4h2c0 2-1.5 3-3 3.2V20h-2v-2.2c-1.5-.2-2.8-1-2.8-2.7h2c0 .9.7 1.3 1.7 1.3 1 0 1.6-.4 1.6-1 0-.6-.4-.9-1.4-1.1l-2-.5c-1.4-.4-2.2-1.2-2.2-2.6 0-1.6 1.3-2.4 2.9-2.6z"/></svg>
+                </div>
+                <div class="qa-label">Kripto</div>
+              </div>
+              <div class="qa-item">
+                <div class="qa-icon" style="background:#F4ECFD">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5C10D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                </div>
+                <div class="qa-label">Obligasi</div>
+              </div>
+              <div class="qa-item">
+                <div class="qa-icon" style="background:#ECF3FE">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0758DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+                </div>
+                <div class="qa-label">Saham AS</div>
+              </div>
+            </div>
+          </div>
+          <div class="sec-div"></div>
+          <div class="wl">
+            <div class="wl-tabs">
+              <div class="wl-tab active">Watchlist</div>
+              <div class="wl-tab">Top Gainer</div>
+              <div class="wl-tab">Top Mover</div>
+              <div class="wl-tab">Top Volume</div>
+            </div>
+            <div class="wl-controls">
+              <div class="wl-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+              <div class="wl-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg></div>
+              <div class="wl-chip active">Watchlist Saya</div>
+              <div class="wl-chip">Watchlist Saya #2</div>
+              <div class="wl-chip">Obligasi</div>
+            </div>
+            <div class="wl-list-head"><span>Kode</span><span>Performa Hari ini</span></div>
+            <div class="asset"><div class="asset-logo" style="background:#0758DB">A</div><div class="asset-info"><div class="asset-code"><span class="code">ANTM</span><span class="tag tag-idx">IDX</span></div><div class="asset-name">Aneka Tambang Tbk.</div></div><svg class="asset-spark" viewBox="0 0 60 24"><polyline fill="none" stroke="#D90429" stroke-width="1.5" points="0,8 6,12 12,6 18,14 24,9 30,16 36,11 42,18 48,13 54,20 60,16"/></svg><div class="asset-price"><div class="price">8.000</div><div class="change">▼ 321 (-1,5%)</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#0758DB">B</div><div class="asset-info"><div class="asset-code"><span class="code">BBCA</span><span class="tag tag-10x">⚡10x</span><span class="tag tag-rd">🌿</span></div><div class="asset-name">Bank Central Asia Tbk.</div></div><svg class="asset-spark" viewBox="0 0 60 24"><polyline fill="none" stroke="#D90429" stroke-width="1.5" points="0,10 6,8 12,12 18,7 24,14 30,9 36,15 42,10 48,17 54,13 60,18"/></svg><div class="asset-price"><div class="price">8.000</div><div class="change">▼ 321 (-1,5%)</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#E43434">B</div><div class="asset-info"><div class="asset-code"><span class="code">BUKA</span><span class="tag tag-rd">🌿</span></div><div class="asset-name">Bukalapak Tbk.</div></div><svg class="asset-spark" viewBox="0 0 60 24"><polyline fill="none" stroke="#D90429" stroke-width="1.5" points="0,12 6,8 12,15 18,10 24,18 30,12 36,16 42,9 48,14 54,11 60,17"/></svg><div class="asset-price"><div class="price">8.000</div><div class="change">▼ 321 (-1,5%)</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#00A32C">G</div><div class="asset-info"><div class="asset-code"><span class="code">GOTO</span><span class="tag tag-10x">⚡10x</span><span class="tag tag-rd">🌿</span></div><div class="asset-name">Gojek Tokopedia Tbk.</div></div><svg class="asset-spark" viewBox="0 0 60 24"><polyline fill="none" stroke="#D90429" stroke-width="1.5" points="0,9 6,13 12,7 18,15 24,10 30,17 36,12 42,19 48,14 54,20 60,15"/></svg><div class="asset-price"><div class="price">8.000</div><div class="change">▼ 321 (-1,5%)</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#0758DB">M</div><div class="asset-info"><div class="asset-code"><span class="code">META</span></div><div class="asset-name">Meta Platforms Inc.</div></div><svg class="asset-spark" viewBox="0 0 60 24"><polyline fill="none" stroke="#D90429" stroke-width="1.5" points="0,11 6,7 12,14 18,9 24,16 30,11 36,18 42,13 48,20 54,15 60,19"/></svg><div class="asset-price"><div class="price">8.000</div><div class="change">▼ 321 (-1,5%)</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#1F1F1F">a</div><div class="asset-info"><div class="asset-code"><span class="code">AMZN</span></div><div class="asset-name">Amazon.com Inc.</div></div><svg class="asset-spark" viewBox="0 0 60 24"><polyline fill="none" stroke="#D90429" stroke-width="1.5" points="0,8 6,14 12,9 18,16 24,11 30,18 36,13 42,20 48,15 54,21 60,17"/></svg><div class="asset-price"><div class="price">8.000</div><div class="change">▼ 321 (-1,5%)</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#00A32C">N</div><div class="asset-info"><div class="asset-code"><span class="code">NVDA</span></div><div class="asset-name">Nvidia Corp.</div></div><svg class="asset-spark" viewBox="0 0 60 24"><polyline fill="none" stroke="#D90429" stroke-width="1.5" points="0,10 6,7 12,13 18,8 24,14 30,9 36,15 42,11 48,17 54,12 60,18"/></svg><div class="asset-price"><div class="price">8.000</div><div class="change">▼ 321 (-1,5%)</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#FFB000">₿</div><div class="asset-info"><div class="asset-code"><span class="code">BTC/IDR</span><span class="tag tag-perp">Perp</span><span class="tag tag-10x">⚡10x</span></div><div class="asset-name">Bitcoin</div></div><svg class="asset-spark" viewBox="0 0 60 24"><polyline fill="none" stroke="#D90429" stroke-width="1.5" points="0,9 6,12 12,8 18,15 24,10 30,16 36,12 42,18 48,14 54,19 60,16"/></svg><div class="asset-price"><div class="price">8.000</div><div class="change">▼ 321 (-1,5%)</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#F0B90B;color:#1F1F1F">◆</div><div class="asset-info"><div class="asset-code"><span class="code">BNB/IDR</span></div><div class="asset-name">Binance</div></div><svg class="asset-spark" viewBox="0 0 60 24"><polyline fill="none" stroke="#D90429" stroke-width="1.5" points="0,11 6,8 12,14 18,11 24,17 30,13 36,18 42,14 48,19 54,15 60,20"/></svg><div class="asset-price"><div class="price">8.000</div><div class="change">▼ 321 (-1,5%)</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#1F1F1F">Ξ</div><div class="asset-info"><div class="asset-code"><span class="code">ETH/IDR</span></div><div class="asset-name">Ethereum</div></div><svg class="asset-spark" viewBox="0 0 60 24"><polyline fill="none" stroke="#D90429" stroke-width="1.5" points="0,10 6,15 12,9 18,16 24,11 30,17 36,12 42,18 48,13 54,19 60,14"/></svg><div class="asset-price"><div class="price">8.000</div><div class="change">▼ 321 (-1,5%)</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#FF8C42;font-size:9px">SY</div><div class="asset-info"><div class="asset-code"><span class="code" style="font-size:12px">Syailendra Pendapatan Tetap</span><span class="tag tag-syariah">🌿</span></div><div class="asset-name">Pendapatan Tetap</div></div><div class="asset-rd-return"><div class="ret">+5,2%</div><div class="lbl">Return 1 Tahun</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#3A83F9;font-size:9px">CM</div><div class="asset-info"><div class="asset-code"><span class="code" style="font-size:12px">Capital Money Market Fund</span></div><div class="asset-name">Pendapatan Tetap</div></div><div class="asset-rd-return"><div class="ret">+4,5%</div><div class="lbl">Return 1 Tahun</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#E43434;font-size:9px">TR</div><div class="asset-info"><div class="asset-code"><span class="code" style="font-size:12px">Trimegah Kas Syariah</span><span class="tag tag-syariah">🌿</span></div><div class="asset-name">Pasar Uang</div></div><div class="asset-rd-return"><div class="ret">+5,0%</div><div class="lbl">Return 1 Tahun</div></div></div>
+            <div class="asset"><div class="asset-logo" style="background:#3A83F9;font-size:9px">FR</div><div class="asset-info"><div class="asset-code"><span class="code">FR0026</span><span class="tag tag-syariah">🌿</span></div><div class="asset-name">FR Syariah</div></div><div class="asset-rd-return"><div class="ret">25% p.a</div><div class="lbl">Hingga 15 Juni 2035</div></div></div>
+          </div>
+        </div>
+
+        <div class="ticker-bar">
+          <div class="ticker-stage">
+            <div class="ticker-card"><span class="t-name">IHSG</span><span class="t-val">6.796</span><span class="t-ch down">−71 (−1,04%)</span><span class="t-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>
+            <div class="ticker-card"><span class="t-name">BTC</span><span class="t-val">$67.420</span><span class="t-ch down">−$842 (−1,24%)</span><span class="t-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>
+            <div class="ticker-card"><span class="t-name">S&amp;P 500</span><span class="t-val">5.187,92</span><span class="t-ch up">+23,4 (+0,45%)</span><span class="t-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>
+            <div class="ticker-card"><span class="t-name">NASDAQ</span><span class="t-val">16.245,7</span><span class="t-ch up">+108,9 (+0,67%)</span><span class="t-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>
+            <div class="ticker-card"><span class="t-name">GOLD</span><span class="t-val">$2.342,8</span><span class="t-ch up">+$7,2 (+0,31%)</span><span class="t-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>
+            <div class="ticker-card"><span class="t-name">WTI OIL</span><span class="t-val">$78,45</span><span class="t-ch down">−$0,46 (−0,58%)</span><span class="t-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>
+          </div>
+        </div>
+
+        <div class="sheet-overlay"></div>
+        <div class="bottom-sheet">
+          <div class="sheet-handle"></div>
+          <div class="sheet-tabs">
+            <div class="sheet-tab active" data-tab="indeks">Indeks</div>
+            <div class="sheet-tab" data-tab="saham">Saham</div>
+            <div class="sheet-tab" data-tab="us">Saham AS</div>
+            <div class="sheet-tab" data-tab="kripto">Kripto</div>
+          </div>
+          <div class="sheet-cards active" data-content="indeks">
+            <div class="price-card up"><div class="pc-name">IHSG</div><div class="pc-val">6.784,81</div><div class="pc-ch">▲ 22,19 (+0,33%)</div><svg class="pc-chart" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="gu1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00A32C" stop-opacity="0.45"/><stop offset="100%" stop-color="#00A32C" stop-opacity="0"/></linearGradient></defs><path d="M0,38 C8,36 14,40 22,34 S38,28 48,30 S65,22 75,18 S90,12 100,8 L100,50 L0,50 Z" fill="url(#gu1)"/><path d="M0,38 C8,36 14,40 22,34 S38,28 48,30 S65,22 75,18 S90,12 100,8" stroke="#00A32C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="price-card down"><div class="pc-name">LQ45</div><div class="pc-val">912,40</div><div class="pc-ch">▼ 8,72 (−0,95%)</div><svg class="pc-chart" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="gd1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D90429" stop-opacity="0.4"/><stop offset="100%" stop-color="#D90429" stop-opacity="0"/></linearGradient></defs><path d="M0,12 C10,10 18,18 28,16 S45,28 56,26 S72,36 82,38 S94,42 100,40 L100,50 L0,50 Z" fill="url(#gd1)"/><path d="M0,12 C10,10 18,18 28,16 S45,28 56,26 S72,36 82,38 S94,42 100,40" stroke="#D90429" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="price-card down"><div class="pc-name">IDX30</div><div class="pc-val">478,13</div><div class="pc-ch">▼ 4,21 (−0,87%)</div><svg class="pc-chart" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="gd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D90429" stop-opacity="0.4"/><stop offset="100%" stop-color="#D90429" stop-opacity="0"/></linearGradient></defs><path d="M0,16 C8,14 18,22 26,20 S40,30 52,28 S68,38 80,36 S92,44 100,42 L100,50 L0,50 Z" fill="url(#gd2)"/><path d="M0,16 C8,14 18,22 26,20 S40,30 52,28 S68,38 80,36 S92,44 100,42" stroke="#D90429" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+          </div>
+          <div class="sheet-cards" data-content="saham">
+            <div class="price-card up"><div class="pc-name">BBCA</div><div class="pc-val">13.775</div><div class="pc-ch">▲ 200 (+1,47%)</div><svg class="pc-chart" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="gu2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00A32C" stop-opacity="0.45"/><stop offset="100%" stop-color="#00A32C" stop-opacity="0"/></linearGradient></defs><path d="M0,40 C12,36 22,30 32,32 S52,22 65,18 S82,10 100,12 L100,50 L0,50 Z" fill="url(#gu2)"/><path d="M0,40 C12,36 22,30 32,32 S52,22 65,18 S82,10 100,12" stroke="#00A32C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="price-card down"><div class="pc-name">GOTO</div><div class="pc-val">123</div><div class="pc-ch">▼ 5 (−3,90%)</div><svg class="pc-chart" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="gd3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D90429" stop-opacity="0.4"/><stop offset="100%" stop-color="#D90429" stop-opacity="0"/></linearGradient></defs><path d="M0,10 C12,14 22,22 34,18 S52,30 65,32 S82,40 100,42 L100,50 L0,50 Z" fill="url(#gd3)"/><path d="M0,10 C12,14 22,22 34,18 S52,30 65,32 S82,40 100,42" stroke="#D90429" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="price-card down"><div class="pc-name">ANTM</div><div class="pc-val">5.000</div><div class="pc-ch">▼ 50 (−1,00%)</div><svg class="pc-chart" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="gd4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D90429" stop-opacity="0.4"/><stop offset="100%" stop-color="#D90429" stop-opacity="0"/></linearGradient></defs><path d="M0,14 C10,16 20,12 32,18 S48,28 60,26 S78,34 100,38 L100,50 L0,50 Z" fill="url(#gd4)"/><path d="M0,14 C10,16 20,12 32,18 S48,28 60,26 S78,34 100,38" stroke="#D90429" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+          </div>
+          <div class="sheet-cards" data-content="us">
+            <div class="price-card up"><div class="pc-name">S&amp;P 500</div><div class="pc-val">5.187,92</div><div class="pc-ch">▲ 23,4 (+0,45%)</div><svg class="pc-chart" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="gu3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00A32C" stop-opacity="0.45"/><stop offset="100%" stop-color="#00A32C" stop-opacity="0"/></linearGradient></defs><path d="M0,38 C12,34 22,30 34,28 S52,18 66,16 S82,8 100,6 L100,50 L0,50 Z" fill="url(#gu3)"/><path d="M0,38 C12,34 22,30 34,28 S52,18 66,16 S82,8 100,6" stroke="#00A32C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="price-card up"><div class="pc-name">NASDAQ</div><div class="pc-val">16.245</div><div class="pc-ch">▲ 108,9 (+0,67%)</div><svg class="pc-chart" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="gu4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00A32C" stop-opacity="0.45"/><stop offset="100%" stop-color="#00A32C" stop-opacity="0"/></linearGradient></defs><path d="M0,40 C10,36 22,32 32,30 S50,22 65,16 S82,10 100,4 L100,50 L0,50 Z" fill="url(#gu4)"/><path d="M0,40 C10,36 22,32 32,30 S50,22 65,16 S82,10 100,4" stroke="#00A32C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="price-card up"><div class="pc-name">DOW</div><div class="pc-val">38.654</div><div class="pc-ch">▲ 122,0 (+0,32%)</div><svg class="pc-chart" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="gu5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00A32C" stop-opacity="0.45"/><stop offset="100%" stop-color="#00A32C" stop-opacity="0"/></linearGradient></defs><path d="M0,34 C12,32 22,28 34,26 S52,20 66,22 S82,14 100,12 L100,50 L0,50 Z" fill="url(#gu5)"/><path d="M0,34 C12,32 22,28 34,26 S52,20 66,22 S82,14 100,12" stroke="#00A32C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+          </div>
+          <div class="sheet-cards" data-content="kripto">
+            <div class="price-card down"><div class="pc-name">BTC</div><div class="pc-val">$67.420</div><div class="pc-ch">▼ $842 (−1,24%)</div><svg class="pc-chart" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="gd5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D90429" stop-opacity="0.4"/><stop offset="100%" stop-color="#D90429" stop-opacity="0"/></linearGradient></defs><path d="M0,8 C12,12 24,18 36,16 S55,28 68,32 S85,38 100,40 L100,50 L0,50 Z" fill="url(#gd5)"/><path d="M0,8 C12,12 24,18 36,16 S55,28 68,32 S85,38 100,40" stroke="#D90429" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="price-card up"><div class="pc-name">ETH</div><div class="pc-val">$3.245</div><div class="pc-ch">▲ $52,1 (+1,63%)</div><svg class="pc-chart" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="gu6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00A32C" stop-opacity="0.45"/><stop offset="100%" stop-color="#00A32C" stop-opacity="0"/></linearGradient></defs><path d="M0,36 C12,32 24,30 36,26 S55,20 68,18 S85,12 100,8 L100,50 L0,50 Z" fill="url(#gu6)"/><path d="M0,36 C12,32 24,30 36,26 S55,20 68,18 S85,12 100,8" stroke="#00A32C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="price-card down"><div class="pc-name">DOGE</div><div class="pc-val">$0,162</div><div class="pc-ch">▼ $0,003 (−1,82%)</div><svg class="pc-chart" viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="gd6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D90429" stop-opacity="0.4"/><stop offset="100%" stop-color="#D90429" stop-opacity="0"/></linearGradient></defs><path d="M0,12 C10,16 22,14 34,20 S52,30 65,28 S82,38 100,42 L100,50 L0,50 Z" fill="url(#gd6)"/><path d="M0,12 C10,16 22,14 34,20 S52,30 65,28 S82,38 100,42" stroke="#D90429" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+          </div>
+          <div class="sheet-dots"><div class="sd active"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div></div>
+          <div class="sheet-meta">Tap card untuk lihat grafik penuh · update real-time</div>
+        </div>
+
+        <div class="bottomnav">
+          <div class="nav-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1v-8.5z"/></svg><div class="nav-label">Beranda</div></div>
+          <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M9 20V4M14 20v-7M19 20v-4"/></svg><div class="nav-label">Investasi</div></div>
+          <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M11 7v10M9 9h4.5a2 2 0 1 1 0 4H9m0 0h5a2 2 0 1 1 0 4H9" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="nav-label">Kripto</div></div>
+          <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div class="nav-label">Saham AS</div></div>
+          <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M9 9h4.5a2 2 0 0 1 0 4H9m0 0h5a2 2 0 0 1 0 4H9"/></svg><div class="nav-label">Cash</div></div>
+          <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v9l8 4.5"/><circle cx="12" cy="12" r="9"/></svg><div class="nav-label">Portfolio</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.phone').forEach(phone => {
+    const screen = phone.querySelector('.screen');
+    const ticker = phone.querySelector('.ticker-bar');
+    const overlay = phone.querySelector('.sheet-overlay');
+    const handle = phone.querySelector('.sheet-handle');
+    const open = () => screen.classList.add('sheet-active');
+    const close = () => screen.classList.remove('sheet-active');
+    if (ticker) ticker.addEventListener('click', open);
+    if (overlay) overlay.addEventListener('click', close);
+    if (handle) handle.addEventListener('click', close);
+    phone.querySelectorAll('.sheet-tab').forEach(tab => {
+      tab.addEventListener('click', e => {
+        e.stopPropagation();
+        const id = tab.dataset.tab;
+        phone.querySelectorAll('.sheet-tab').forEach(t => t.classList.toggle('active', t === tab));
+        phone.querySelectorAll('.sheet-cards').forEach(c => c.classList.toggle('active', c.dataset.content === id));
+      });
+    });
+  });
+</script>
+</body>
+</html>
